@@ -19,6 +19,11 @@
 
 **Tác giả:** Thuong404
 
+> [!TIP]
+> **Ủng hộ dự án:** Nếu cấu hình giúp ích cho bạn, hãy nhấn **Star** ở góc trên bên phải repo (hoặc bấm nút bên dưới) để tiếp thêm động lực cập nhật các phiên bản mới.
+>
+> <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/stargazers"><img src="https://img.shields.io/github/stars/Thuong404-lab/thuong404-shadowrocket?style=for-the-badge&color=4c8d2b&label=Star%20Repo" alt="Star Repo" /></a>
+
 ## Danh sách ứng dụng & chức năng
 
 | Ứng dụng | Chức năng |
@@ -39,10 +44,3 @@
 | **Kinemaster** | Kinemaster Premium, xuất video không watermark |
 | **BeautyPlus** | Mở khóa tính năng & tài nguyên VIP |
 | **Sub-Store** *(tùy chọn, tắt mặc định)* | Quản lý và đồng bộ cấu hình proxy |
-
----
-
-> [!TIP]
-> **Ủng hộ dự án:** Nếu cấu hình giúp ích cho bạn, hãy nhấn **Star** ở góc trên bên phải repo (hoặc bấm nút bên dưới) để tiếp thêm động lực cập nhật các phiên bản mới.
->
-> <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/stargazers"><img src="https://img.shields.io/github/stars/Thuong404-lab/thuong404-shadowrocket?style=for-the-badge&color=4c8d2b&label=Star%20Repo" alt="Star Repo" /></a>
