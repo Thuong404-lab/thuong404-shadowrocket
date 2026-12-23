@@ -22,3 +22,8 @@
 | **Kinemaster** | Kinemaster Premium, xuất video không watermark |
 | **BeautyPlus** | Mở khóa tính năng & tài nguyên VIP |
 | **Sub-Store** *(tùy chọn, tắt mặc định)* | Quản lý và đồng bộ cấu hình proxy |
+
+---
+
+Nếu thấy hữu ích, đừng quên cho repo 1 ⭐ **Star** để ủng hộ tác giả nhé!
+
