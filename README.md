@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/releases/latest"><img src="https://img.shields.io/github/v/release/Thuong404-lab/thuong404-shadowrocket?style=flat-square&color=4c8d2b&label=Release" alt="Release" /></a>
-  <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/stargazers"><img src="https://img.shields.io/github/stars/Thuong404-lab/thuong404-shadowrocket?style=flat-square&color=d97706&label=Stars" alt="Stars" /></a>
+  <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket"><img src="https://img.shields.io/github/stars/Thuong404-lab/thuong404-shadowrocket?style=flat-square&color=d97706&label=Stars" alt="Stars" /></a>
   <img src="https://img.shields.io/badge/Platform-iOS%20%7C%20Shadowrocket-2563eb?style=flat-square" alt="Platform" />
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Thuong404-lab/thuong404-shadowrocket?style=flat-square&color=57606a&label=License" alt="License" /></a>
 </p>
@@ -22,7 +22,7 @@
 > [!TIP]
 > **Ủng hộ dự án:** Nếu cấu hình giúp ích cho bạn, hãy nhấn **Star** ở góc trên bên phải repo (hoặc bấm nút bên dưới) để tiếp thêm động lực cập nhật các phiên bản mới.
 >
-> <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/stargazers"><img src="https://img.shields.io/github/stars/Thuong404-lab/thuong404-shadowrocket?style=for-the-badge&color=4c8d2b&label=Star%20Repo" alt="Star Repo" /></a>
+> <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket"><img src="https://img.shields.io/github/stars/Thuong404-lab/thuong404-shadowrocket?style=for-the-badge&color=4c8d2b&label=Star%20Repo" alt="Star Repo" /></a>
 
 ## Danh sách ứng dụng & chức năng
 
