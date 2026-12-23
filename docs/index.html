@@ -3,617 +3,1037 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thuong404 — Shadowrocket All-In-One</title>
-  <meta name="description" content="Bộ cấu hình và Module Shadowrocket All-In-One tối ưu bảo mật, gọn nhẹ, cập nhật phiên bản tự động từ GitHub Releases." />
+  <title>Thuong404 Shadowrocket :: Tài liệu hướng dẫn</title>
+  <meta name="description" content="Tài liệu cài đặt, danh sách ứng dụng và lịch sử phiên bản của Thuong404 All-In-One (Shadowrocket)." />
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #0f1624;
-      --surface-2: #141d2f;
-      --border: #1e293b;
-      --border-hover: #334155;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #0284c7;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --radius: 14px;
+      --bg: #ffffff;
+      --bg-sidebar: #f7f8f9;
+      --bg-code: #f4f5f7;
+      --bg-hover: #eef0f2;
+      --border: #e1e4e8;
+      --border-strong: #c8cdd3;
+      --text: #1b1f23;
+      --text-muted: #57606a;
+      --text-subtle: #6e7781;
+      --accent: #4c8d2b;
+      --accent-hover: #3b7220;
+      --accent-soft: #eef6e9;
+      --note-bg: #f1f7fd;
+      --note-border: #2563eb;
+      --tip-bg: #f0f8ec;
+      --tip-border: #4c8d2b;
+      --warn-bg: #fef9ec;
+      --warn-border: #d97706;
+      --header-h: 56px;
+      --sidebar-w: 270px;
+      --toc-w: 220px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Open Sans", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111315;
+      --bg-sidebar: #16181c;
+      --bg-code: #1b1e24;
+      --bg-hover: #22262d;
+      --border: #2a2f37;
+      --border-strong: #3b424d;
+      --text: #e6edf3;
+      --text-muted: #9da7b3;
+      --text-subtle: #7d8590;
+      --accent: #73c046;
+      --accent-hover: #88d15d;
+      --accent-soft: #1b2817;
+      --note-bg: #132033;
+      --note-border: #58a6ff;
+      --tip-bg: #152513;
+      --tip-border: #73c046;
+      --warn-bg: #292011;
+      --warn-border: #e3b341;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-      background:
-        radial-gradient(900px 450px at 80% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
-        radial-gradient(700px 400px at 10% 0%, rgba(14, 165, 233, 0.08), transparent 60%),
-        var(--bg);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
       color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
 
     a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a:hover { text-decoration: underline; color: var(--accent-hover); }
 
-    .container {
-      width: min(1060px, 92%);
-      margin: 0 auto;
+    svg.icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: -3px;
     }
 
-    /* Header / Nav */
-    header {
+    /* Top navbar (Spring Boot docs style) */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(9, 13, 22, 0.78);
-      border-bottom: 1px solid rgba(30, 41, 59, 0.7);
-    }
-    .nav {
+      z-index: 40;
+      height: var(--header-h);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 0 20px;
       gap: 16px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px;
+      color: var(--text);
+      cursor: pointer;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
       color: var(--text);
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 0.92rem;
-    }
-    .nav-links a { color: var(--muted); transition: color .2s; }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 40px;
-      text-align: center;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(15, 22, 36, 0.85);
-      color: var(--accent);
-      font-size: 0.84rem;
-      font-weight: 500;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3.3rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-    .accent { color: var(--accent); }
-    .subtitle {
-      max-width: 640px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 1.04rem;
-    }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform .15s, border-color .2s, background .2s;
-    }
-    .btn:hover { border-color: var(--border-hover); background: var(--surface-2); text-decoration: none; transform: translateY(-1px); }
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #0284c7);
-      border-color: transparent;
-      color: #fff;
-    }
-    .btn-primary:hover { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
-
-    .stats {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .stat-chip {
-      padding: 5px 12px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-    .stat-chip strong { color: var(--text); }
-
-    /* Sections */
-    section { padding: 36px 0; }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    h2 {
-      font-size: 1.45rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .section-desc { color: var(--muted); font-size: 0.92rem; }
-
-    /* Install Cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      transition: border-color .2s;
-    }
-    .card:hover { border-color: var(--border-hover); }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-    .badge-muted {
-      background: rgba(148, 163, 184, 0.12);
-      color: var(--muted);
-      border-color: var(--border);
-    }
-    .code-box {
-      margin: 12px 0;
-      padding: 11px 12px;
-      background: #060910;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      overflow-x: auto;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
       white-space: nowrap;
     }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn-sm { padding: 8px 13px; font-size: 0.84rem; border-radius: 8px; }
+    .brand:hover { text-decoration: none; color: var(--text); }
+    .brand-mark {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-sep { color: var(--border-strong); font-weight: 400; }
+    .brand-sub { font-weight: 500; color: var(--text-muted); font-size: 0.92rem; }
 
-    /* Apps filter & grid */
-    .filter-bar {
+    .topbar-right {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      align-items: center;
+      gap: 10px;
     }
-    .filter-btn {
-      padding: 6px 13px;
-      border-radius: 999px;
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-wrap .icon {
+      position: absolute;
+      left: 10px;
+      color: var(--text-subtle);
+      pointer-events: none;
+      width: 15px;
+      height: 15px;
+    }
+    .search-input {
+      width: 210px;
+      height: 32px;
+      padding: 0 10px 0 32px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
+      border-radius: 6px;
+      background: var(--bg-sidebar);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .15s, width .15s;
+    }
+    .search-input:focus { border-color: var(--accent); background: var(--bg); }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text-muted);
       font-size: 0.84rem;
+      font-family: inherit;
       cursor: pointer;
-      transition: all .15s;
+      transition: background .15s, color .15s, border-color .15s;
     }
-    .filter-btn:hover { color: var(--text); border-color: var(--border-hover); }
-    .filter-btn.active {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--accent);
-      font-weight: 600;
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text); text-decoration: none; }
+
+    /* 3-column layout */
+    .shell {
+      display: flex;
+      min-height: calc(100vh - var(--header-h));
     }
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 12px;
+
+    /* Left sidebar */
+    .sidebar {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 18px 14px 32px;
     }
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 16px;
-      transition: border-color .2s, transform .15s;
-    }
-    .app-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
-    .app-name {
+    .version-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-weight: 650;
-      font-size: 0.98rem;
-      margin-bottom: 5px;
-    }
-    .app-cat {
-      font-size: 0.7rem;
-      color: var(--muted);
-      padding: 2px 7px;
+      padding: 7px 10px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
       border-radius: 6px;
-      background: rgba(148, 163, 184, 0.08);
-      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.83rem;
     }
-    .app-desc { font-size: 0.85rem; color: var(--muted); }
+    .version-label { color: var(--text-muted); }
+    .version-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .nav-group { margin-bottom: 18px; }
+    .nav-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
+      padding: 0 10px;
+      margin-bottom: 6px;
+    }
+    .nav-list { list-style: none; }
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      transition: background .12s, color .12s;
+    }
+    .nav-list a:hover { background: var(--bg-hover); color: var(--text); text-decoration: none; }
+    .nav-list a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      border-left-color: var(--accent);
+    }
 
-    /* Releases / Changelog */
-    .release-list { display: grid; gap: 14px; }
-    .release-card {
-      background: var(--surface);
+    /* Main content column */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      padding: 28px 40px 64px;
+    }
+    .article {
+      width: 100%;
+      max-width: 780px;
+      min-width: 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      margin-bottom: 14px;
+    }
+    .breadcrumb a { color: var(--text-muted); }
+    .breadcrumb a:hover { color: var(--accent); }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 1.38rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin: 22px 0 8px;
+      color: var(--text);
+    }
+    p { margin-bottom: 12px; color: var(--text); }
+    .lead { font-size: 1.02rem; color: var(--text-muted); margin-bottom: 20px; }
+
+    ul, ol { margin: 8px 0 14px 22px; }
+    li { margin-bottom: 5px; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--bg-code);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    /* Code block with header + copy button (Spring docs style) */
+    .code-block {
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-code);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-sidebar);
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-family: var(--font-mono);
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .copy-btn.copied { color: var(--accent); border-color: var(--accent); }
+    .code-block pre {
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    /* Asciidoc-style Admonitions */
+    .admonition {
+      margin: 16px 0 20px;
+      padding: 12px 16px;
+      border-left: 4px solid var(--note-border);
+      background: var(--note-bg);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.92rem;
+    }
+    .admonition.tip { border-left-color: var(--tip-border); background: var(--tip-bg); }
+    .admonition.warn { border-left-color: var(--warn-border); background: var(--warn-bg); }
+    .admonition-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      color: var(--note-border);
+    }
+    .admonition.tip .admonition-title { color: var(--tip-border); }
+    .admonition.warn .admonition-title { color: var(--warn-border); }
+    .admonition p:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    thead th {
+      text-align: left;
+      padding: 9px 12px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-sidebar); }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-sidebar);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .tag-green {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(76, 141, 43, 0.3);
+    }
+
+    /* Filter tabs (clean underline style) */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin: 12px 0 14px;
+    }
+    .tab-btn {
+      padding: 7px 12px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-family: inherit;
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+    /* Release items */
+    .release-item {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 14px;
+      overflow: hidden;
     }
     .release-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 12px;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-sidebar);
       border-bottom: 1px solid var(--border);
     }
-    .release-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-    .release-date { color: var(--muted); font-size: 0.84rem; }
-    .release-body {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      line-height: 1.7;
-    }
-    .release-body ul { padding-left: 18px; margin: 6px 0; }
-    .release-body li { margin-bottom: 4px; }
-    .release-body code {
-      background: #060910;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 1px 6px;
-      font-size: 0.82rem;
-      color: var(--accent);
-    }
-    .release-body h3 { font-size: 0.94rem; color: var(--text); margin: 12px 0 4px; }
+    .release-title { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 0.96rem; }
+    .release-date { font-size: 0.8rem; color: var(--text-subtle); font-family: var(--font-mono); }
+    .release-body { padding: 12px 16px; font-size: 0.9rem; }
+    .release-body h4 { font-size: 0.88rem; font-weight: 650; margin: 10px 0 4px; color: var(--text); }
+    .release-body h4:first-child { margin-top: 0; }
     .release-assets {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
+      padding: 10px 14px;
       border-top: 1px solid var(--border);
+      background: var(--bg-sidebar);
     }
-
-    /* Setup steps */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .step-num {
+    .dl-link {
       display: inline-flex;
-      width: 26px;
-      height: 26px;
       align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
+      gap: 6px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .dl-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* Right TOC sidebar */
+    .toc {
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      width: var(--toc-w);
+      flex-shrink: 0;
+      padding: 28px 18px 32px 0;
+      overflow-y: auto;
+    }
+    .toc-title {
+      font-size: 0.72rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+      padding-left: 12px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      border-left: 1px solid var(--border);
+    }
+    .toc-list a {
+      display: block;
+      padding: 4px 0 4px 12px;
       font-size: 0.82rem;
-      margin-bottom: 8px;
+      color: var(--text-muted);
+      border-left: 2px solid transparent;
+      margin-left: -1px;
     }
-    .step p { color: var(--muted); font-size: 0.87rem; }
+    .toc-list a:hover { color: var(--text); text-decoration: none; }
+    .toc-list a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
 
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #0f172a;
-      color: var(--success);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: all .22s ease;
-      z-index: 50;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    footer {
-      margin-top: 40px;
-      padding: 26px 0 40px;
+    /* Doc footer */
+    .doc-footer {
+      margin-top: 44px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: var(--text-subtle);
     }
-    footer strong { color: var(--text); }
+    .doc-footer a { color: var(--text-muted); }
+    .doc-footer a:hover { color: var(--accent); }
 
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .hero { padding-top: 44px; }
+    /* Responsive */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 25;
+    }
+    @media (max-width: 1120px) {
+      .toc { display: none; }
+      .main { padding: 24px 28px 56px; }
+    }
+    @media (max-width: 820px) {
+      .menu-btn { display: inline-flex; }
+      .brand-sub, .brand-sep { display: none; }
+      .search-input { width: 140px; }
+      .sidebar {
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        z-index: 30;
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.show { display: block; }
+      .main { padding: 20px 16px 48px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">
-        <span class="brand-dot"></span>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="brand" href="#overview">
+        <span class="brand-mark">T4</span>
         <span>Thuong404</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Shadowrocket Docs</span>
       </a>
-      <nav class="nav-links">
-        <a href="#install">Cài đặt</a>
-        <a href="#apps">Ứng dụng</a>
-        <a href="#releases">Phiên bản</a>
-        <a href="#setup">Hướng dẫn MITM</a>
-        <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket" target="_blank" rel="noopener">GitHub ↗</a>
-      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="Tìm ứng dụng..." aria-label="Tìm ứng dụng" />
+      </div>
+      <button class="icon-btn" id="themeToggle" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện">
+        <svg class="icon" id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/Thuong404-lab/thuong404-shadowrocket" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <span>GitHub</span>
+      </a>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="pill">
-        <span>Shadowrocket iOS</span>
-        <span>•</span>
-        <span id="heroVersion">v1.0.0</span>
-      </div>
-      <h1>Thuong404 <span class="accent">All-In-One</span></h1>
-      <p class="subtitle">
-        Bộ cấu hình &amp; Module Shadowrocket được sắp xếp theo cấu trúc rõ ràng, tối ưu bảo mật (không hardcode CA key) và cập nhật lịch sử phiên bản trực tiếp từ GitHub Releases.
-      </p>
-      <div class="cta-row">
-        <button class="btn btn-primary" onclick="copyText('https://raw.githubusercontent.com/Thuong404-lab/thuong404-shadowrocket/main/configs/thuong404-all-in-one.sgmodule', 'Đã copy link Module (.sgmodule)!')">
-          Copy link Module (.sgmodule)
-        </button>
-        <a class="btn" href="#releases">Xem lịch sử phiên bản</a>
-        <a class="btn" href="https://github.com/Thuong404-lab/thuong404-shadowrocket" target="_blank" rel="noopener">
-          ⭐ Star trên GitHub
-        </a>
-      </div>
-      <div class="stats">
-        <span class="stat-chip">Phiên bản: <strong id="statVersion">v1.0.0</strong></span>
-        <span class="stat-chip">Stars: <strong id="statStars">—</strong></span>
-        <span class="stat-chip">Ứng dụng: <strong>16</strong></span>
-        <span class="stat-chip">License: <strong>MIT</strong></span>
-      </div>
-    </section>
+  <div class="backdrop" id="backdrop"></div>
 
-    <section id="install">
-      <div class="section-head">
-        <h2>Cài đặt nhanh</h2>
-        <span class="section-desc">Chọn 1 trong 2 cách phù hợp với Shadowrocket của bạn</span>
+  <div class="shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="version-row">
+        <span class="version-label">Phiên bản</span>
+        <span class="version-tag" id="sidebarVersion">v1.0.0</span>
       </div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-top">
-            <h3>Module (.sgmodule)</h3>
-            <span class="badge">Khuyên dùng</span>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Bắt đầu</div>
+        <ul class="nav-list">
+          <li><a href="#overview" class="active">Tổng quan</a></li>
+          <li><a href="#installing">Cài đặt</a></li>
+          <li><a href="#mitm">Bật HTTPS Decryption</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Tham khảo</div>
+        <ul class="nav-list">
+          <li><a href="#apps">Danh sách ứng dụng</a></li>
+          <li><a href="#structure">Cấu trúc thư mục</a></li>
+          <li><a href="#youtube-args">Tham số YouTube</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Phiên bản &amp; Bảo mật</div>
+        <ul class="nav-list">
+          <li><a href="#releases">Lịch sử phiên bản</a></li>
+          <li><a href="#security">Lưu ý bảo mật</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="main">
+      <article class="article">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket" target="_blank" rel="noopener">Thuong404 Shadowrocket</a>
+          <span>›</span>
+          <span>Tài liệu</span>
+          <span>›</span>
+          <span id="crumbVersion">v1.0.0</span>
+        </nav>
+
+        <section id="overview">
+          <h1>Thuong404 All In One</h1>
+          <p class="lead">
+            Bộ cấu hình và Module dành cho <strong>Shadowrocket trên iOS</strong>, được tổ chức theo nhóm chức năng rõ ràng, dễ bảo trì và loại bỏ các rủi ro bảo mật thường gặp trong config chia sẻ công khai.
+          </p>
+
+          <div class="admonition tip">
+            <div class="admonition-title">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Thông tin nhanh
+            </div>
+            <p>
+              <strong>Tác giả:</strong> Thuong404 &nbsp;·&nbsp;
+              <strong>Giấy phép:</strong> MIT &nbsp;·&nbsp;
+              <strong>Stars:</strong> <span id="statStars">—</span> &nbsp;·&nbsp;
+              <strong>Hỗ trợ:</strong> 16 ứng dụng
+            </p>
           </div>
-          <p class="section-desc">Gắn vào cấu hình hiện có mà không ghi đè rule cá nhân.</p>
-          <div class="code-box" id="urlModule">https://raw.githubusercontent.com/Thuong404-lab/thuong404-shadowrocket/main/configs/thuong404-all-in-one.sgmodule</div>
-          <div class="card-actions">
-            <button class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('urlModule').textContent, 'Đã copy link Module!')">Copy link</button>
-            <a class="btn btn-sm" href="https://raw.githubusercontent.com/Thuong404-lab/thuong404-shadowrocket/main/configs/thuong404-all-in-one.sgmodule" target="_blank" rel="noopener">Mở raw file</a>
+        </section>
+
+        <section id="installing">
+          <h2>Cài đặt</h2>
+          <p>Bạn có thể cài dưới dạng <strong>Module</strong> (khuyên dùng nếu đã có file cấu hình riêng) hoặc dùng trực tiếp file <strong>Config</strong> trọn gói.</p>
+
+          <h3>Cài đặt dạng Module (.sgmodule)</h3>
+          <p>Mở <strong>Shadowrocket → Config → Modules → +</strong> rồi dán URL sau:</p>
+          <div class="code-block">
+            <div class="code-head">
+              <span>sgmodule url</span>
+              <button class="copy-btn" data-copy="https://raw.githubusercontent.com/Thuong404-lab/thuong404-shadowrocket/main/configs/thuong404-all-in-one.sgmodule">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+            </div>
+            <pre>https://raw.githubusercontent.com/Thuong404-lab/thuong404-shadowrocket/main/configs/thuong404-all-in-one.sgmodule</pre>
           </div>
-        </div>
-        <div class="card">
-          <div class="card-top">
-            <h3>Config trọn gói (.conf)</h3>
-            <span class="badge badge-muted">Standalone</span>
+
+          <h3>Cài đặt dạng Config (.conf)</h3>
+          <p>Mở <strong>Shadowrocket → Config → +</strong> rồi dán URL sau, sau đó chọn <strong>Sử dụng cấu hình</strong>:</p>
+          <div class="code-block">
+            <div class="code-head">
+              <span>conf url</span>
+              <button class="copy-btn" data-copy="https://raw.githubusercontent.com/Thuong404-lab/thuong404-shadowrocket/main/configs/thuong404-all-in-one.conf">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+            </div>
+            <pre>https://raw.githubusercontent.com/Thuong404-lab/thuong404-shadowrocket/main/configs/thuong404-all-in-one.conf</pre>
           </div>
-          <p class="section-desc">Tải về dùng ngay (nhớ tự tạo chứng chỉ CA riêng).</p>
-          <div class="code-box" id="urlConf">https://raw.githubusercontent.com/Thuong404-lab/thuong404-shadowrocket/main/configs/thuong404-all-in-one.conf</div>
-          <div class="card-actions">
-            <button class="btn btn-sm" onclick="copyText(document.getElementById('urlConf').textContent, 'Đã copy link Config!')">Copy link</button>
-            <a class="btn btn-sm" href="https://raw.githubusercontent.com/Thuong404-lab/thuong404-shadowrocket/main/configs/thuong404-all-in-one.conf" target="_blank" rel="noopener">Mở raw file</a>
+        </section>
+
+        <section id="mitm">
+          <h2>Bật HTTPS Decryption (MITM)</h2>
+          <p>Để các rule lọc quảng cáo và script hoạt động, cần tự tạo và tin cậy chứng chỉ CA riêng ngay trên thiết bị iOS của bạn.</p>
+
+          <div class="admonition warn">
+            <div class="admonition-title">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Quan trọng
+            </div>
+            <p>Cấu hình này cố ý <strong>không nhúng sẵn <code>ca-p12</code> và <code>ca-passphrase</code></strong> dùng chung. Tuyệt đối không cài chứng chỉ CA lấy từ file cấu hình công khai trên mạng.</p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="apps">
-      <div class="section-head">
-        <h2>Danh sách ứng dụng</h2>
-        <span class="section-desc">Lọc theo nhóm chức năng</span>
-      </div>
-      <div class="filter-bar" id="filterBar"></div>
-      <div class="apps-grid" id="appsGrid"></div>
-    </section>
+          <ol>
+            <li>Mở <strong>Shadowrocket → Config</strong>, nhấn biểu tượng <strong>(i)</strong> cạnh cấu hình đang dùng.</li>
+            <li>Bật <strong>HTTPS Decryption</strong>.</li>
+            <li>Chọn <strong>Generate New CA Certificate</strong> → nhấn <strong>Install Certificate</strong>.</li>
+            <li>Vào <strong>Cài đặt iOS → Đã tải về hồ sơ</strong> để cài đặt hồ sơ chứng chỉ.</li>
+            <li>Tiếp tục vào <strong>Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận</strong> và gạt bật tin cậy cho Shadowrocket.</li>
+            <li>Kết nối VPN, vuốt tắt hẳn ứng dụng chạy ngầm (Force Close) rồi mở lại.</li>
+          </ol>
+        </section>
 
-    <section id="releases">
-      <div class="section-head">
-        <h2>Lịch sử phiên bản (Releases)</h2>
-        <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/releases" target="_blank" rel="noopener" class="section-desc">Xem tất cả trên GitHub ↗</a>
-      </div>
-      <div class="release-list" id="releaseList">
-        <div class="release-card">
-          <p class="section-desc">Đang tải danh sách phiên bản từ GitHub...</p>
-        </div>
-      </div>
-    </section>
+        <section id="apps">
+          <h2>Danh sách ứng dụng</h2>
+          <p>Dùng tab bên dưới hoặc ô tìm kiếm ở thanh trên cùng để lọc nhanh ứng dụng.</p>
 
-    <section id="setup">
-      <div class="section-head">
-        <h2>Kích hoạt HTTPS Decryption (MITM)</h2>
-        <span class="section-desc">Bắt buộc tự tạo chứng chỉ riêng trên máy để đảm bảo bảo mật</span>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <p>Mở <strong>Shadowrocket → Config → (i)</strong> cạnh cấu hình đang dùng.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <p>Bật <strong>HTTPS Decryption</strong> → <strong>Generate New CA Certificate</strong> → <strong>Install Certificate</strong>.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <p>Vào <strong>Cài đặt iOS → Đã tải về hồ sơ</strong> để cài chứng chỉ vừa tải.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <p><strong>Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng nhận</strong> → bật tin cậy cho Shadowrocket.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+          <div class="tabs" id="filterTabs"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:160px">Ứng dụng</th>
+                  <th style="width:110px">Nhóm</th>
+                  <th>Chức năng</th>
+                </tr>
+              </thead>
+              <tbody id="appsBody"></tbody>
+            </table>
+          </div>
 
-  <footer>
-    <div class="container">
-      <p>Bảo trì bởi <strong>Thuong404</strong> • Phát hành dưới giấy phép MIT</p>
-      <p style="margin-top:6px;">
-        <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket" target="_blank" rel="noopener">GitHub Repo</a> •
-        <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/releases" target="_blank" rel="noopener">Releases</a> •
-        <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/issues" target="_blank" rel="noopener">Báo lỗi</a>
-      </p>
-    </div>
-  </footer>
+          <div class="admonition">
+            <div class="admonition-title">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Lưu ý kỹ thuật
+            </div>
+            <p>Các script hoạt động bằng cách chỉnh sửa phản hồi phía client. Tính năng yêu cầu xác thực bản quyền hoặc xử lý trực tiếp trên server gốc (cloud storage, AI server-side, dữ liệu trả phí) có thể không khả dụng.</p>
+          </div>
+        </section>
 
-  <div class="toast" id="toast">Đã copy!</div>
+        <section id="structure">
+          <h2>Cấu trúc thư mục</h2>
+          <p>Mỗi nhóm chức năng được tách thư mục riêng theo tên miền nghiệp vụ; hậu tố tên file thể hiện rõ phase hook (<code>.request.js</code> / <code>.response.js</code>).</p>
+          <div class="code-block">
+            <div class="code-head">
+              <span>directory layout</span>
+            </div>
+            <pre>thuong404-shadowrocket/
+├── README.md
+├── CHANGELOG.md
+├── LICENSE
+├── assets/
+│   └── banner.jpg
+├── docs/
+│   └── index.html
+├── configs/
+│   ├── thuong404-all-in-one.conf
+│   └── thuong404-all-in-one.sgmodule
+└── scripts/
+    ├── locket/           # RevenueCat &amp; Firebase Remote Config (4 script)
+    ├── media/            # YouTube, Spotify, SoundCloud
+    ├── photo-video/      # Alight Motion, BeautyPlus, Kinemaster, PicsArt, Wink
+    ├── productivity/     # CamScanner, Duolingo, Truecaller, WPS, XMind
+    ├── sub-store/        # Tùy chọn (tắt mặc định)
+    └── archive/          # Script chưa gắn vào config</pre>
+          </div>
+        </section>
+
+        <section id="youtube-args">
+          <h2>Tham số YouTube</h2>
+          <p>Trong rule <code>media.youtube.response</code>, tham số được truyền theo định dạng query-string để tránh lỗi dấu phẩy của trình phân tích INI:</p>
+          <div class="code-block">
+            <div class="code-head">
+              <span>argument</span>
+              <button class="copy-btn" data-copy="lyricLang=vi&captionLang=vi&blockUpload=true&blockImmersive=true&blockShorts=false&debug=false">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+            </div>
+            <pre>lyricLang=vi&amp;captionLang=vi&amp;blockUpload=true&amp;blockImmersive=true&amp;blockShorts=false&amp;debug=false</pre>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:160px">Khóa</th>
+                  <th style="width:110px">Mặc định</th>
+                  <th>Mô tả</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>lyricLang</code></td><td><code>vi</code></td><td>Ngôn ngữ dịch lời bài hát (đặt <code>off</code> để tắt).</td></tr>
+                <tr><td><code>captionLang</code></td><td><code>vi</code></td><td>Ngôn ngữ phụ đề tự động (đặt <code>off</code> để tắt).</td></tr>
+                <tr><td><code>blockUpload</code></td><td><code>true</code></td><td>Ẩn nút tải lên trên thanh điều hướng.</td></tr>
+                <tr><td><code>blockImmersive</code></td><td><code>true</code></td><td>Ẩn mục immersive trong menu điều hướng.</td></tr>
+                <tr><td><code>blockShorts</code></td><td><code>false</code></td><td>Đặt <code>true</code> nếu muốn ẩn tab Shorts.</td></tr>
+                <tr><td><code>debug</code></td><td><code>false</code></td><td>Bật log debug trong console Shadowrocket.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="releases">
+          <h2>Lịch sử phiên bản</h2>
+          <p>Dữ liệu được đồng bộ tự động từ <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/releases" target="_blank" rel="noopener">GitHub Releases</a>.</p>
+          <div id="releaseList">
+            <p style="color:var(--text-subtle);font-size:0.9rem;">Đang tải phiên bản từ GitHub...</p>
+          </div>
+        </section>
+
+        <section id="security">
+          <h2>Lưu ý bảo mật</h2>
+          <ul>
+            <li>Không sử dụng chứng chỉ CA (<code>ca-p12</code>) chia sẻ công khai; luôn tự tạo chứng chỉ riêng trên thiết bị.</li>
+            <li><code>scripts/locket/revenuecat.request.js</code> đã loại bỏ hoàn toàn log header request để tránh lộ token/cookie.</li>
+            <li>Các rule regex tại <code>[Header Rewrite]</code> đã được chuẩn hóa để tránh lỗi backtracking (ReDoS).</li>
+            <li>Nhóm script <code>sub-store</code> (~1.3 MB mỗi file và có cron hằng ngày) được tắt mặc định; chỉ bỏ dấu <code>#</code> khi thực sự cần dùng.</li>
+          </ul>
+        </section>
+
+        <footer class="doc-footer">
+          <span>© 2026 Thuong404 · MIT License</span>
+          <span>
+            <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket" target="_blank" rel="noopener">Repository</a>
+            &nbsp;·&nbsp;
+            <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>
+            &nbsp;·&nbsp;
+            <a href="https://github.com/Thuong404-lab/thuong404-shadowrocket/issues" target="_blank" rel="noopener">Báo lỗi</a>
+          </span>
+        </footer>
+      </article>
+    </main>
+
+    <!-- Right TOC Sidebar ("On this page") -->
+    <aside class="toc" aria-label="Mục lục trang">
+      <div class="toc-title">Trên trang này</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#overview">Tổng quan</a></li>
+        <li><a href="#installing">Cài đặt</a></li>
+        <li><a href="#mitm">Bật HTTPS Decryption</a></li>
+        <li><a href="#apps">Danh sách ứng dụng</a></li>
+        <li><a href="#structure">Cấu trúc thư mục</a></li>
+        <li><a href="#youtube-args">Tham số YouTube</a></li>
+        <li><a href="#releases">Lịch sử phiên bản</a></li>
+        <li><a href="#security">Lưu ý bảo mật</a></li>
+      </ul>
+    </aside>
+  </div>
 
   <script>
     const REPO = "Thuong404-lab/thuong404-shadowrocket";
 
     const APPS = [
       { name: "YouTube", cat: "Media", desc: "Chặn quảng cáo video & trang chủ, phát nền, PiP, dịch phụ đề & lời bài hát tiếng Việt." },
-      { name: "Locket", cat: "Locket", desc: "Locket Gold, camera/thư viện 15s, 280 caption, chất lượng HD (đủ 4 script)." },
+      { name: "Locket", cat: "Locket", desc: "Locket Gold, camera/thư viện 15s, 280 caption, chất lượng HD (4 script đầy đủ)." },
+      { name: "Scanner Pro", cat: "Locket", desc: "Scanner Pro Plus (Readdle) qua RevenueCat." },
       { name: "Spotify", cat: "Media", desc: "Mở rộng điều khiển phát nhạc từ tìm kiếm & thư viện đã thích." },
       { name: "SoundCloud", cat: "Media", desc: "SoundCloud Go+, ẩn quảng cáo âm thanh." },
-      { name: "Duolingo", cat: "Tiện ích", desc: "Super / Max, trái tim vô hạn, không quảng cáo." },
-      { name: "XMind", cat: "Tiện ích", desc: "Mở khóa bản quyền Pro / VIP." },
-      { name: "WPS Office", cat: "Tiện ích", desc: "Super VIP, chuyển đổi PDF, ghép file, OCR, không quảng cáo." },
-      { name: "CamScanner", cat: "Tiện ích", desc: "SVIP, quét HD, xuất PDF không watermark, OCR (đủ 3 endpoint)." },
-      { name: "Scanner Pro", cat: "Locket", desc: "Scanner Pro Plus (Readdle) qua RevenueCat." },
-      { name: "Truecaller", cat: "Tiện ích", desc: "Truecaller Gold, chặn spam, không quảng cáo." },
       { name: "Alight Motion", cat: "Ảnh & Video", desc: "Mở khóa bản quyền Pro, xóa watermark." },
+      { name: "BeautyPlus", cat: "Ảnh & Video", desc: "Mở khóa tính năng & tài nguyên VIP." },
+      { name: "Kinemaster", cat: "Ảnh & Video", desc: "Kinemaster Premium, xuất video không watermark." },
       { name: "PicsArt", cat: "Ảnh & Video", desc: "PicsArt Gold, công cụ chỉnh sửa nâng cao & AI." },
       { name: "Wink", cat: "Ảnh & Video", desc: "Wink VIP+ / SVIP, làm đẹp video & nâng nét AI." },
-      { name: "Kinemaster", cat: "Ảnh & Video", desc: "Kinemaster Premium, xuất video không watermark." },
-      { name: "BeautyPlus", cat: "Ảnh & Video", desc: "Mở khóa tính năng & tài nguyên VIP." },
+      { name: "CamScanner", cat: "Tiện ích", desc: "SVIP, quét HD, xuất PDF không watermark, OCR (đủ 3 endpoint)." },
+      { name: "Duolingo", cat: "Tiện ích", desc: "Super / Max, trái tim vô hạn, không quảng cáo." },
+      { name: "Truecaller", cat: "Tiện ích", desc: "Truecaller Gold, chặn spam, không quảng cáo." },
+      { name: "WPS Office", cat: "Tiện ích", desc: "Super VIP, chuyển đổi PDF, ghép file, OCR, không quảng cáo." },
+      { name: "XMind", cat: "Tiện ích", desc: "Mở khóa bản quyền Pro / VIP." },
       { name: "Sub-Store", cat: "Tùy chọn", desc: "Quản lý & đồng bộ cấu hình proxy (tắt mặc định)." }
     ];
 
-    const CATEGORIES = ["Tất cả", "Locket", "Media", "Ảnh & Video", "Tiện ích", "Tùy chọn"];
+    const CATS = ["Tất cả", "Locket", "Media", "Ảnh & Video", "Tiện ích", "Tùy chọn"];
     let activeCat = "Tất cả";
-
-    function renderFilters() {
-      const bar = document.getElementById("filterBar");
-      bar.innerHTML = CATEGORIES.map(c =>
-        `<button class="filter-btn ${c === activeCat ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>`
-      ).join("");
-    }
-
-    function setCategory(cat) {
-      activeCat = cat;
-      renderFilters();
-      renderApps();
-    }
-
-    function renderApps() {
-      const grid = document.getElementById("appsGrid");
-      const list = activeCat === "Tất cả" ? APPS : APPS.filter(a => a.cat === activeCat);
-      grid.innerHTML = list.map(a => `
-        <div class="app-card">
-          <div class="app-name">
-            <span>${a.name}</span>
-            <span class="app-cat">${a.cat}</span>
-          </div>
-          <p class="app-desc">${a.desc}</p>
-        </div>
-      `).join("");
-    }
+    let searchTerm = "";
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     }
 
-    function renderSimpleMarkdown(md) {
+    function renderTabs() {
+      const el = document.getElementById("filterTabs");
+      el.innerHTML = CATS.map(c =>
+        `<button class="tab-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      el.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderTabs();
+          renderApps();
+        });
+      });
+    }
+
+    function renderApps() {
+      const body = document.getElementById("appsBody");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = APPS.filter(a => {
+        const matchCat = activeCat === "Tất cả" || a.cat === activeCat;
+        const matchQ = !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (!filtered.length) {
+        body.innerHTML = `<tr><td colspan="3" style="color:var(--text-subtle);">Không tìm thấy ứng dụng phù hợp.</td></tr>`;
+        return;
+      }
+      body.innerHTML = filtered.map(a => `
+        <tr>
+          <td><strong>${escapeHtml(a.name)}</strong></td>
+          <td><span class="tag ${a.cat === "Locket" ? "tag-green" : ""}">${escapeHtml(a.cat)}</span></td>
+          <td>${escapeHtml(a.desc)}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderApps();
+      if (searchTerm.trim()) {
+        const target = document.getElementById("apps");
+        if (window.scrollY < target.offsetTop - 300 || window.scrollY > target.offsetTop + 400) {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
+
+    // Copy buttons
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const text = btn.getAttribute("data-copy");
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.innerHTML;
+          btn.classList.add("copied");
+          btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Đã copy`;
+          setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = orig; }, 1600);
+        });
+      });
+    });
+
+    // Mobile drawer
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("backdrop");
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      backdrop.classList.toggle("show");
+    });
+    backdrop.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      backdrop.classList.remove("show");
+    });
+    sidebar.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("show");
+      });
+    });
+
+    // Theme toggle (default light, like Spring Boot docs)
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("docs-theme", theme);
+      themeIcon.innerHTML = theme === "dark"
+        ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+    applyTheme(localStorage.getItem("docs-theme") || "light");
+    themeToggle.addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Scrollspy for sidebar & right TOC
+    const sectionIds = ["overview", "installing", "mitm", "apps", "structure", "youtube-args", "releases", "security"];
+    const spyLinks = document.querySelectorAll(".sidebar .nav-list a, #tocList a");
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          spyLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
+        }
+      }
+    }, { rootMargin: "-70px 0px -70% 0px", threshold: 0 });
+    sectionIds.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+
+    // Simple markdown renderer for GitHub Release notes
+    function renderMd(md) {
       if (!md) return "";
-      const lines = md.replace(/\r\n/g, "\n").split("\n");
-      let html = "", inList = false;
       const inline = s => escapeHtml(s)
         .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-      for (const raw of lines) {
+      let html = "", inList = false;
+      for (const raw of md.replace(/\r\n/g, "\n").split("\n")) {
         const line = raw.trim();
         if (!line) { if (inList) { html += "</ul>"; inList = false; } continue; }
-        if (line.startsWith("### ")) { if (inList) { html += "</ul>"; inList = false; } html += `<h3>${inline(line.slice(4))}</h3>`; }
-        else if (line.startsWith("## ")) { if (inList) { html += "</ul>"; inList = false; } html += `<h3>${inline(line.slice(3))}</h3>`; }
-        else if (line.startsWith("- ")) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${inline(line.slice(2))}</li>`; }
-        else if (line.startsWith("> ")) { if (inList) { html += "</ul>"; inList = false; } html += `<p style="color:#fbbf24;margin-top:8px;">${inline(line.slice(2))}</p>`; }
-        else { if (inList) { html += "</ul>"; inList = false; } html += `<p>${inline(line)}</p>`; }
+        if (line.startsWith("### ") || line.startsWith("## ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<h4>${inline(line.replace(/^#{2,3}\s+/, ""))}</h4>`;
+        } else if (line.startsWith("- ")) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>${inline(line.slice(2))}</li>`;
+        } else if (line.startsWith("> ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<p style="color:var(--text-muted);font-size:0.86rem;">${inline(line.slice(2))}</p>`;
+        } else {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<p>${inline(line)}</p>`;
+        }
       }
       if (inList) html += "</ul>";
       return html;
     }
 
-    const FALLBACK_RELEASES = [{
+    const FALLBACK = [{
       tag_name: "v1.0.0",
       name: "v1.0.0 — Thuong404 All In One",
       published_at: "2026-12-23T00:00:00Z",
-      body: "### Điểm nổi bật\n- Cấu trúc thư mục rõ ràng theo nhóm domain.\n- Tích hợp đầy đủ 4 script Locket 15s VIP.\n- Tối ưu bảo mật: không hardcode `ca-p12`/`ca-passphrase`, sửa ReDoS, thêm `try/catch` & null-safety.",
+      body: "### Điểm nổi bật\n- Cấu trúc thư mục rõ ràng theo nhóm domain.\n- Tích hợp đầy đủ 4 script Locket 15s VIP.\n- Loại bỏ `ca-p12`/`ca-passphrase` hardcode, sửa regex ReDoS, thêm `try/catch` & null-safety.",
       html_url: `https://github.com/${REPO}/releases/tag/v1.0.0`,
       assets: [
         { name: "thuong404-all-in-one.sgmodule", browser_download_url: `https://raw.githubusercontent.com/${REPO}/main/configs/thuong404-all-in-one.sgmodule` },
@@ -621,48 +1041,40 @@
       ]
     }];
 
-    function renderReleases(releases) {
+    function renderReleases(list) {
       const container = document.getElementById("releaseList");
-      if (!releases || !releases.length) {
-        container.innerHTML = `<div class="release-card"><p class="section-desc">Chưa có bản phát hành nào.</p></div>`;
+      if (!list || !list.length) {
+        container.innerHTML = `<p style="color:var(--text-subtle);">Chưa có bản phát hành nào.</p>`;
         return;
       }
-      const latest = releases[0].tag_name;
-      document.getElementById("heroVersion").textContent = latest;
-      document.getElementById("statVersion").textContent = latest;
-      container.innerHTML = releases.map((r, idx) => {
-        const date = r.published_at ? new Date(r.published_at).toLocaleDateString("vi-VN") : "";
-        const assetsHtml = (r.assets || []).map(a =>
-          `<a class="btn btn-sm" href="${escapeHtml(a.browser_download_url)}" target="_blank" rel="noopener">↓ ${escapeHtml(a.name)}</a>`
+      const latest = list[0].tag_name;
+      document.getElementById("sidebarVersion").textContent = latest;
+      document.getElementById("crumbVersion").textContent = latest;
+      container.innerHTML = list.map((r, i) => {
+        const date = r.published_at ? new Date(r.published_at).toISOString().slice(0, 10) : "";
+        const assets = (r.assets || []).map(a =>
+          `<a class="dl-link" href="${escapeHtml(a.browser_download_url)}" target="_blank" rel="noopener">
+            <svg class="icon" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            ${escapeHtml(a.name)}
+          </a>`
         ).join("");
         return `
-          <article class="release-card">
+          <div class="release-item">
             <div class="release-head">
               <div class="release-title">
                 <a href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener">${escapeHtml(r.name || r.tag_name)}</a>
-                ${idx === 0 ? '<span class="badge">Latest</span>' : ''}
+                ${i === 0 ? '<span class="tag tag-green">Latest</span>' : ''}
               </div>
               <span class="release-date">${escapeHtml(date)}</span>
             </div>
-            <div class="release-body">${renderSimpleMarkdown(r.body || "")}</div>
-            ${assetsHtml ? `<div class="release-assets">${assetsHtml}</div>` : ""}
-          </article>
+            <div class="release-body">${renderMd(r.body || "")}</div>
+            ${assets ? `<div class="release-assets">${assets}</div>` : ""}
+          </div>
         `;
       }).join("");
     }
 
-    let toastTimer;
-    function copyText(text, msg) {
-      navigator.clipboard.writeText(text).then(() => {
-        const t = document.getElementById("toast");
-        t.textContent = msg || "Đã copy!";
-        t.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
-      });
-    }
-
-    renderFilters();
+    renderTabs();
     renderApps();
 
     fetch(`https://api.github.com/repos/${REPO}`)
@@ -672,8 +1084,8 @@
 
     fetch(`https://api.github.com/repos/${REPO}/releases`)
       .then(r => r.ok ? r.json() : null)
-      .then(list => renderReleases(Array.isArray(list) && list.length ? list : FALLBACK_RELEASES))
-      .catch(() => renderReleases(FALLBACK_RELEASES));
+      .then(list => renderReleases(Array.isArray(list) && list.length ? list : FALLBACK))
+      .catch(() => renderReleases(FALLBACK));
   </script>
 </body>
 </html>
